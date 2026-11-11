@@ -1,1 +1,31 @@
-<p>test works!</p>,
+<app-modal></app-modal>
+<form autocomplete="on" (ngSubmit)="submitForm()" [formGroup]="myForm" class="mt-2">
+  <fieldset class="fieldset border-base-300 rounded-box w-full border p-4">
+    <legend
+      style="font-family: 'elegant'"
+      class="fieldset-legend text-(--my-text) text-xl -translate-1"
+    >
+      Autoevaluación de altas capacidades
+    </legend>
+
+    @for (question of questions; track question.text) {
+      @if (!question.id) {
+        <h2 class="question" [innerHTML]="question.text"></h2>
+      } @else {
+        <app-input-radio
+          [myForm]="myForm"
+          [name]="question.id"
+          [question]="question.text"
+          [options]="options"
+        />
+      }
+    }
+
+    <button
+      class="cursor-pointer w-full bg-(--my-color3)/50 px-6 py-3 rounded-md hover:bg-(--my-color3)/70 transition text-(--my-text)"
+      type="submit"
+    >
+      FINALIZAR AUTOEVALUACIÓN
+    </button>
+  </fieldset>
+</form>

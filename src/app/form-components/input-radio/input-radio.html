@@ -12,11 +12,11 @@
         class="radio radio-sm bg-(--my-color3) border-(--dark-grey) checked:bg-(--my-color3) checked:text-(--dark-grey) checked:border-(--dark-grey)"
         type="radio"
         [value]="option.value"
-        [id]="option.value"
+        [id]="`${option.value}${name()}`"
         [formControlName]="name()"
         (change)="actionChange.emit()"
       />
-      <label class="text text-base text-(--my-text)" [for]="option.value">
+      <label class="text text-base text-(--my-text)" [for]="`${option.value}${name()}`">
         {{ option.label }}
       </label>
     </div>

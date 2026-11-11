@@ -4,7 +4,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 interface InputRadioOption {
   label: string;
-  value: string;
+  value: string | number;
 }
 @Component({
   selector: 'app-input-radio',

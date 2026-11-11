@@ -1,0 +1,35 @@
+<dialog id="my_modal" [class.modal-open]="isOpen()" class="modal">
+  <div class="modal-box">
+    <div class="flex flex-col align-middle justify-center content-center text-center">
+      <h2 class="text-lg font-bold text-(--my-text)">Resultado de la autoevaluación</h2>
+      <p class="py-4 font-bold text-(--my-success) text-3xl">{{ result() }}</p>
+    </div>
+    <p class="text-justify text-(--my-text)">
+      <span class="font-bold">Interpretación del resultado:</span> La puntuación obtenida se compara
+      con un punto de corte de 110. Una puntuación igual o superior a 110 sugiere la presencia de
+      indicadores que justifican la realización de una evaluación más exhaustiva, con el fin de
+      explorar en mayor profundidad la posible identificación de AACC.
+    </p>
+    <p class="text-justify text-(--my-text)">
+      Cabe destacar que este resultado no constituye un diagnóstico por sí mismo, sino que orienta
+      sobre la conveniencia de ampliar el proceso de evaluación.
+    </p>
+
+    <div class="modal-action">
+      <button
+        (click)="goToContactEvaluationForm()"
+        class="cursor-pointer w-full bg-(--my-color1)/70 px-6 py-3 rounded-md hover:bg-(--my-color1) transition text-(--my-text)"
+      >
+        QUIERO INICIAR EVALUACION
+      </button>
+      <form method="dialog">
+        <button
+          class="cursor-pointer py-3 p-6 text-(--my-text) rounded-md hover:bg-(--my-color3)/70 bg-(--my-color3)/50 transition"
+          (click)="closeModal()"
+        >
+          CERRAR
+        </button>
+      </form>
+    </div>
+  </div>
+</dialog>
