@@ -4,7 +4,7 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class ModalService {
-  private isOpenSignal = signal<boolean>(true);
+  private isOpenSignal = signal<boolean>(false);
 
   isOpen = this.isOpenSignal.asReadonly();
 

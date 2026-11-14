@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '../../utils/form-utils';
 import { countries, Country } from '../../interfaces/country.interface';
@@ -11,6 +11,7 @@ import { InputText } from '../../form-components/input-text/input-text';
 import { AlertSuccess } from '../../form-components/alert-success/alert-success';
 import { EmailService } from '../../service/email';
 import { Endpoints } from '../../service/endpoints';
+import { AutoevaAACCResult } from '../../service/autoevaAACCResult';
 
 @Component({
   selector: 'evaluation-form',
@@ -25,13 +26,21 @@ import { Endpoints } from '../../service/endpoints';
   ],
   templateUrl: './evaluation-form.html',
 })
-export class EvaluationForm {
+export class EvaluationForm implements OnInit {
   emailService = inject(EmailService);
   private fb = inject(FormBuilder);
+  private result = inject(AutoevaAACCResult);
   formOptions: typeof FormOptions = FormOptions;
   alreadyEvaluated: typeof AlreadyEvaluated = AlreadyEvaluated;
   evaluationType: typeof EvaluationType = EvaluationType;
   submited = signal(false);
+
+  ngOnInit(): void {
+    if (this.result.autoevaAACCResult()) {
+      this.myForm.controls['evaluationType'].setValue(EvaluationType.AACC);
+      this.myForm.controls['orioeva'].setValue(FormOptions.EVALUACION);
+    }
+  }
 
   formUtils = FormUtils;
   countries = signal<Country[]>(countries);
@@ -81,12 +90,13 @@ export class EvaluationForm {
     if (this.myForm.invalid) {
       return;
     }
+    this.result.setResult(0);
     this.emailService
       .sendForm(
-        this.myForm.value,
+        { ...this.myForm.value, testResults: this.result.autoevaAACCResult() || undefined },
         this.myForm.value.orioeva === this.formOptions.ORIENTACION
           ? Endpoints.ORIENTATION
-          : Endpoints.EVALUATION
+          : Endpoints.EVALUATION,
       )
       .subscribe((resp) => {
         this.submited.set(true);

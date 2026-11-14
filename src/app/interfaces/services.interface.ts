@@ -20,6 +20,7 @@ export interface EvaluationFormType extends PersonalData {
   alreadyEvaluated: AlreadyEvaluated;
   evaluationType: EvaluationType;
   orioeva: FormOptions.EVALUACION;
+  testResults?: string;
 }
 
 export interface OrientationFormType extends PersonalData {

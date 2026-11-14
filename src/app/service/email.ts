@@ -19,7 +19,7 @@ export class EmailService {
 
   sendForm(
     form: TherapyFormType | OrientationFormType | EvaluationFormType,
-    endpoint: Endpoints
+    endpoint: Endpoints,
   ): Observable<boolean> {
     function removeEmpty(obj: TherapyFormType | OrientationFormType | EvaluationFormType) {
       return Object.fromEntries(Object.entries(obj).filter(([_, v]) => v != null));
@@ -31,7 +31,7 @@ export class EmailService {
       }),
       catchError(() => {
         return of(false);
-      })
+      }),
     );
   }
 }

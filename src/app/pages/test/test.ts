@@ -1,5 +1,5 @@
 import { questions, options } from './text';
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '../../utils/form-utils';
 import { InputRadio } from '../../form-components/input-radio/input-radio';
@@ -15,6 +15,7 @@ import { Modal } from '../../components/modal/modal';
 export class Test {
   public modalService = inject(ModalService);
   private fb = inject(FormBuilder);
+  private el = inject(ElementRef);
   autoevaAACCresult = inject(AutoevaAACCResult);
   formUtils = FormUtils;
   questions = questions;
@@ -38,9 +39,25 @@ export class Test {
     ),
   );
 
+  private scrollToFistError(): void {
+    const firstInvalid: HTMLElement | null = this.el.nativeElement.querySelector(
+      'input.ng-invalid, select.ng-invalid, textarea.ng-invalid, [formControlName].ng-invalid',
+    );
+
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+
+      firstInvalid.focus({ preventScroll: true });
+    }
+  }
+
   submitForm() {
     this.myForm.markAllAsTouched();
     if (this.myForm.invalid) {
+      this.scrollToFistError();
       return;
     }
     const total = Object.values<number>(this.myForm.value).reduce((acc, curr) => acc + curr, 0);

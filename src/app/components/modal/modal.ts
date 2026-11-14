@@ -1,13 +1,17 @@
 import { AutoevaAACCResult } from '../../service/autoevaAACCResult';
 import { Component, effect, inject, signal } from '@angular/core';
 import { ModalService } from '../../service/modal.service';
-import { FormTypes } from '../../interfaces/form.interface';
+import { Router } from '@angular/router';
+import { RoutesPaths } from '../../interfaces/routes.interface';
+
 @Component({
   selector: 'app-modal',
   imports: [],
   templateUrl: './modal.html',
 })
 export class Modal {
+  private router = inject(Router);
+
   autoevaAACCresult = inject(AutoevaAACCResult);
   private modalService = inject(ModalService);
   isOpen = signal<boolean>(false);
@@ -25,7 +29,9 @@ export class Modal {
       }
     });
   }
-  goToContactEvaluationForm() {}
+  goToContactEvaluationForm() {
+    this.router.navigate([RoutesPaths.CONTACT]);
+  }
 
   closeModal() {
     this.modalService.close();
