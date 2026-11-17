@@ -17,30 +17,37 @@ const pagesRoutes: Routes = [
       {
         path: RoutesPaths.HOME,
         component: Home,
+        title: 'Psicología para personas neurodivergentes | PsicoValGodoy',
       },
       {
         path: RoutesPaths.BLOG,
         component: Blog,
+        title: 'Blog de neurodivergencias y salud mental | PsicoValGodoy',
       },
       {
         path: RoutesPaths.ABOUT_ME,
         component: AboutMe,
+        title: 'Sobre mí | PsicoValGodoy',
       },
       {
         path: RoutesPaths.MY_TEAM,
         component: MyTeam,
+        title: 'Equipo de profesionales | PsicoValGodoy',
       },
       {
         path: RoutesPaths.SERVICES,
         component: Services,
+        title: 'Psicología para TEA, TDAH y AACC | PsicoValGodoy',
       },
       {
         path: RoutesPaths.FAQ,
         component: Faq,
+        title: 'Preguntas frecuentes sobre psicología | PsicoValGodoy',
       },
       {
         path: RoutesPaths.CONTACT,
         component: Contact,
+        title: 'Contacto | PsicoValGodoy',
       },
     ],
   },

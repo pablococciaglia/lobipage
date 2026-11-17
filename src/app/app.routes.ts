@@ -6,6 +6,7 @@ export const routes: Routes = [
   {
     path: RoutesPaths.TEST,
     component: Test,
+    title: 'Test de altas capacidades (AACC) | PsicoValGodoy',
   },
   {
     path: '',

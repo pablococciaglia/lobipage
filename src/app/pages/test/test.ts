@@ -1,5 +1,6 @@
 import { questions, options } from './text';
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, inject, OnInit } from '@angular/core';
+import { Meta } from '@angular/platform-browser';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '../../utils/form-utils';
 import { InputRadio } from '../../form-components/input-radio/input-radio';
@@ -12,7 +13,17 @@ import { Modal } from '../../components/modal/modal';
   imports: [ReactiveFormsModule, InputRadio, Modal],
   templateUrl: './test.html',
 })
-export class Test {
+export class Test implements OnInit {
+  constructor(private meta: Meta) {}
+
+  ngOnInit(): void {
+    this.meta.updateTag({
+      name: 'description',
+      content:
+        'Realiza este test orientativo de altas capacidades (AACC) y explora rasgos de creatividad, aprendizaje y pensamiento. No sustituye una evaluación profesional.',
+    });
+  }
+
   public modalService = inject(ModalService);
   private fb = inject(FormBuilder);
   private el = inject(ElementRef);

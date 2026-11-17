@@ -90,7 +90,6 @@ export class EvaluationForm implements OnInit {
     if (this.myForm.invalid) {
       return;
     }
-    this.result.setResult(0);
     this.emailService
       .sendForm(
         { ...this.myForm.value, testResults: this.result.autoevaAACCResult() || undefined },
@@ -101,6 +100,7 @@ export class EvaluationForm implements OnInit {
       .subscribe((resp) => {
         this.submited.set(true);
         setTimeout(() => {
+          this.result.setResult(0);
           this.submited.set(false);
           this.myForm.reset();
         }, 3000);
