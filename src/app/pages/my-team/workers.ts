@@ -25,6 +25,7 @@ export const coworkers = [
   {
     name: 'Lic. Daniel Stechina',
     diploma: 'Lic. en Psicología',
+    photo: 'https://res.cloudinary.com/ddbrs5z8v/image/upload/v1797555533/daniel_Stechina.jpg',
     description:
       'Psicólogo recibido en la Universidad de Córdoba. Posgrado en Psicología Cognitivo Conductual integrada con neurociencias.',
   },
